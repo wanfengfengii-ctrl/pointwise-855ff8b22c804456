@@ -5,5 +5,5 @@
   "start": ["python3", "-B", "relay_fixture.py", "serve", "--host", "${POINTWISE_HOST}", "--port", "${POINTWISE_PORT}"],
   "readiness_path": "/",
   "verify": ["python3", "-B", "check_project.py"],
-  "demo": ["python3", "-B", "-m", "unittest", "-v", "tests.test_editorial.EditorialTests.test_five_rows", "tests.test_shifts.ShiftTests.test_native_sequence"]
+  "demo": ["python3", "-B", "-m", "unittest", "-v", "tests.test_editorial.EditorialTests.test_five_rows", "tests.test_shifts.ShiftTests.test_native_sequence", "tests.test_relay.RelayTests.test_side_first_relay", "tests.test_relay.RelayTests.test_lost_reply_continuation", "tests.test_relay.RelayTests.test_stale_start_rejected"]
 }

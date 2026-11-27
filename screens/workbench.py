@@ -1,7 +1,8 @@
 from festival_http import Problem, create_server, form_json, h, link, pretty
 from screens.display import apply_display, read_frame
+from screens.guard import acquire_guard, release_guard
 from screens.load import load_screen
-from screens.local_state import ScreenStore
+from screens.local_state import ScreenStore, read_guard
 from screens.receipts import current_sequence, get_receipt, read_receipts
 
 
@@ -42,12 +43,21 @@ def render_screen(view):
     return ''.join(headings)
 
 
+def guard_note(store):
+    with store.read() as connection:
+        guard = read_guard(connection)
+    if guard is None:
+        return ''
+    params = guard['params']
+    return f'<p>接力保护中 · 单号 {h(guard["relay_id"])} · 目标第 {params["target_page"]} 页</p>'
+
+
 def handle_screen_request(method, path, data, api, store):
     if method == 'GET' and path in ('/', '/frame'):
         view = read_frame(store)
         if api:
             return 200, view
-        return 200, render_screen(view) + LOAD_FORM
+        return 200, render_screen(view) + guard_note(store) + LOAD_FORM
     if method == 'POST' and path == '/load':
         view = load_screen(store, form_json(data, 'bundle'), data.get('column'))
         return 200, view if api else render_screen(view) + LOAD_FORM
@@ -71,6 +81,12 @@ def handle_screen_request(method, path, data, api, store):
     if method == 'GET' and path == '/receipts':
         receipts = read_receipts(store, data.get('after'), data.get('through'))
         return 200, receipts if api else '<h1>实显流水</h1>' + pretty(receipts)
+    if method == 'POST' and path == '/guard':
+        view = acquire_guard(store, data)
+        return 200, view if api else '<h1>接力保护已登记</h1>' + pretty(view)
+    if method == 'POST' and path == '/guard/release':
+        view = release_guard(store, data.get('relay_id'))
+        return 200, view if api else '<h1>接力保护已归还</h1>' + pretty(view)
     raise Problem(404, '屏端无此入口')
 
 

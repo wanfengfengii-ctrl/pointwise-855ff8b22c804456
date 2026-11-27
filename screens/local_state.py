@@ -34,6 +34,13 @@ class ScreenStore:
                     receipt TEXT NOT NULL
                 )
             ''')
+            connection.execute('''
+                CREATE TABLE IF NOT EXISTS guard (
+                    slot INTEGER PRIMARY KEY CHECK (slot = 1),
+                    relay_id TEXT NOT NULL,
+                    params TEXT NOT NULL
+                )
+            ''')
             connection.execute(
                 'INSERT OR IGNORE INTO screen_state VALUES (1, ?, 0, NULL, ?)',
                 (self.screen_id, encode(black_frame(None))),
@@ -60,6 +67,13 @@ def read_state(connection):
         'loaded': None if record['loaded'] is None else json.loads(record['loaded']),
         'frame': json.loads(record['frame']),
     }
+
+
+def read_guard(connection):
+    record = connection.execute('SELECT relay_id, params FROM guard WHERE slot = 1').fetchone()
+    if record is None:
+        return None
+    return {'relay_id': record['relay_id'], 'params': json.loads(record['params'])}
 
 
 def frame_view(screen_id, loaded, frame):
