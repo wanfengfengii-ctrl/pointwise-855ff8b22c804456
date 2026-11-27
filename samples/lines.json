@@ -1,0 +1,10 @@
+{
+  "manuscript": "river",
+  "rows": [
+    {"line": 10, "original": "河埠口灯亮了。", "translation": "The landing lights are on.", "source": {"document": "开场讲词", "locator": "上游记录 A10"}},
+    {"line": 20, "original": "旧船靠在左岸。", "translation": "The old boat is on the left bank.", "source": {"document": "船工口述", "locator": "访谈 B20"}},
+    {"line": 40, "original": "水面传来歌声。", "translation": "A song drifts across the water.", "source": {"document": "夜景录音", "locator": "录音 C40"}},
+    {"line": 90, "original": "这条路通向放映场。", "translation": "This path leads to the screening.", "source": {"document": "场地手记", "locator": "手记 D90"}},
+    {"line": 110, "original": "请在河岸落座。", "translation": "Please take a seat by the river.", "source": {"document": "值班底稿", "locator": "底稿 E110"}}
+  ]
+}
